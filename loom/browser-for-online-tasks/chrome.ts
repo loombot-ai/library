@@ -17,6 +17,8 @@ type LaunchOptions = {
 
 let proc: Deno.ChildProcess | null = null;
 let ws: WebSocket | null = null;
+/** The one tab this module drives: opened by the first `attach`, reused after that. */
+let tab: { webSocketDebuggerUrl: string } | null = null;
 let msgId = 0;
 const pending = new Map();
 let port = 9333;
@@ -65,9 +67,18 @@ export async function launch(opts?: LaunchOptions) {
 }
 
 export async function attach() {
-  let r = await fetch("http://127.0.0.1:" + port + "/json/new?about:blank", { method: "PUT" });
-  if (!r.ok) r = await fetch("http://127.0.0.1:" + port + "/json/new?about:blank");
-  const t = await r.json();
+  // **ATTACH REUSES THE ONE TAB IT OPENED** (2026-11-30): this used to call `/json/new` on every attach, and since
+  // `ev`/`goto` are per-call, a rig that attached before each step opened a NEW TAB each time and drove whichever
+  // tab Chrome listed first - so the page it navigated and the page it read were different tabs, and a step that
+  // looked like a blank page was a tab that had never been navigated. The first attach opens the tab; every later
+  // one reuses it, and `close()` forgets it.
+  let t: { webSocketDebuggerUrl: string } | null = tab;
+  if (t === null) {
+    let r = await fetch("http://127.0.0.1:" + port + "/json/new?about:blank", { method: "PUT" });
+    if (!r.ok) r = await fetch("http://127.0.0.1:" + port + "/json/new?about:blank");
+    t = (await r.json()) as { webSocketDebuggerUrl: string };
+    tab = t;
+  }
   ws = new WebSocket(t.webSocketDebuggerUrl);
   await new Promise((res, rej) => {
     ws!.onopen = () => res(true);
@@ -84,12 +95,27 @@ export async function attach() {
   };
   await rpc("Page.enable", {});
   await rpc("Runtime.enable", {});
-  return t.id || true;
+  return true;
 }
 
 export async function goto(url: string, settleMs?: number) {
   await rpc("Page.navigate", { url: url });
   await sleep(settleMs || 3000);
+  return true;
+}
+
+/**
+ * SET THE VIEWPORT, in CSS pixels - the one thing `ev` cannot do, because a page cannot resize itself. A phone
+ * is 390 wide with a device pixel ratio of 3, and `mobile: true` is what makes the page see a phone's viewport
+ * meta rather than a narrow desktop window.
+ */
+export async function viewport(width: number, height: number, dpr = 1, mobile = false) {
+  await rpc("Emulation.setDeviceMetricsOverride", {
+    width: width,
+    height: height,
+    deviceScaleFactor: dpr,
+    mobile: mobile,
+  });
   return true;
 }
 
@@ -129,6 +155,7 @@ export async function close() {
     } catch { /* nothing to do */ }
     proc = null;
   }
+  tab = null;
   return true;
 }
 
