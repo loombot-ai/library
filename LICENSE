@@ -1,0 +1,25 @@
+Creative Commons Attribution 4.0 International (CC BY 4.0)
+
+Copyright 2026 Xiaohu Xie <woods.xie@gmail.com>
+
+Every `README.md` in this repository is licensed under CC BY 4.0. You are free to:
+
+  Share  - copy and redistribute the material in any medium or format
+  Adapt  - remix, transform, and build upon the material for any purpose, even commercially
+
+Under the following terms:
+
+  Attribution - you must give appropriate credit, provide a link to the licence, and indicate if
+                changes were made. You may do so in any reasonable manner, but not in any way that
+                suggests the licensor endorses you or your use.
+
+  No additional restrictions - you may not apply legal terms or technological measures that legally
+                         restrict others from doing anything the licence permits.
+
+Attribution is one line: `From loom entries: <entry name>, https://github.com/loombot-ai/library`.
+
+The full legal text is at https://creativecommons.org/licenses/by/4.0/legalcode
+
+WHAT THIS FILE DOES NOT COVER: everything else in an entry folder - scripts, data, configuration -
+is MIT, and its text is in `LICENSE-CODE`. GitHub reads the first licence file it finds at the root
+and shows one name; this repository has two, so `LICENSE.md` (the prose) is the one it names.
