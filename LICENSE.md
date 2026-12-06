@@ -8,6 +8,8 @@ top of a repository and a reader has to be able to find the other:
 | every `README.md` - the entries themselves | CC BY 4.0 | `LICENSE` |
 | everything else in an entry folder - scripts, data, configuration | MIT | `LICENSE-CODE` |
 
+Attribution is one line: `From loom entries: <entry name>, https://github.com/loombot-ai/library`.
+
 ## Why not one licence everywhere
 
 The entries are advice, and advice is worth more when it travels; CC BY asks only that the reader knows
