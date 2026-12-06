@@ -1,7 +1,7 @@
 ---
 name: parallel-agents-one-repo
 description: Read before editing a repo you are not the only writer of — the DEFAULT is your own git worktree, the one exception, and what sharing the tree measurably costs
-as_of: 2026-09-16
+as_of: 2026-12-05
 ---
 
 # One repo, writers you did not start
@@ -192,6 +192,41 @@ paths is the cheap half of the fix and belongs in every brief regardless.
   uncommitted across turns, not from sharing the tree: your working-tree edits can be swept into
   somebody else's `git add -A`, and nothing warns you. A commit cannot be swept up.
 
+
+### The failure mode of sharing, measured 2026-12-05: a silent overwrite, not a conflict
+
+The rules above say what to DO when sharing. This is what sharing COSTS, so the default is
+not chosen for nothing.
+
+Two writers edited `client/panel.js` in ONE working tree. One split a function in two
+(`runPanelVerb` -> `askDelete` + `doPanelVerb`); the other was rewriting the same file at the
+same time. The second write landed after the first, and the result was:
+
+- `git diff` **empty** - the change was gone, and git reported nothing to commit.
+- `grep -n askDelete client/panel.js` **found nothing**.
+- `main` still had the old shape, so the next commit would have shipped the defect that had
+  just been fixed.
+
+**No conflict marker. No error. No warning.** Git conflicts are a MERGE-time event: two
+branches, one merge, one marker. Two writers in one tree are not merging - they are both
+writing the same bytes, and the last write wins. There is nothing for git to detect.
+
+The same session produced the second half, from the other side: the second writer ran
+`git checkout -- client/panel.js` to undo its own rewrite. That restores the last COMMIT, so
+it reverted a fix committed minutes earlier. It caught this only because it happened to
+re-read the file.
+
+**So: after any edit you believe landed, before you measure or commit:**
+
+```sh
+git diff --stat <file>              # empty means your edit is not there
+grep -n '<the name you added>' <file>
+```
+
+An empty diff after an edit is not "nothing to commit" - it is "someone overwrote you".
+
+**And never `git checkout -- <file>` in a tree another writer may be in.** It restores the
+last commit, not the last good state. Copy the file aside first, or ask.
 ## The trigger, stated without delegation in it
 
 You are about to edit tracked files in a repo someone else may also be writing, and your edits will
