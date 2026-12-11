@@ -19,7 +19,7 @@ are per PROJECT, so sharing one changes both things at once.
 `loom-gmail`) → **Create**. Make sure the selector now shows it.
 
 **1b. Enable the Gmail API.** Left menu → **APIs & Services → Library** → search `Gmail API` → open it →
-**Enable**. (It ends on a page that says *Manage*, which means it is already on.)
+**Enable**. (It ends on a page that says _Manage_, which means it is already on.)
 
 **1c. The consent screen.** Left menu → **Google Auth Platform → Branding** (older consoles call it **APIs &
 Services → OAuth consent screen**). If it says the platform is not configured, press **Get started** and answer:
@@ -28,8 +28,8 @@ policy, **Create**.
 
 **1d. Add yourself as a TEST USER - this is the step people miss.** Left menu → **Google Auth Platform →
 Audience** → the **Test users** section → **+ Add users** → your own Gmail address → **Save**. Without this the
-consent page refuses you with *“has not completed the Google verification process … can only be accessed by
-developer-approved testers”* - and nothing in the console calls that a test-user problem.
+consent page refuses you with _“has not completed the Google verification process … can only be accessed by
+developer-approved testers”_ - and nothing in the console calls that a test-user problem.
 
 **1e. The two scopes.** Left menu → **Google Auth Platform → Data Access → Add or remove scopes** → under
 **Manually add scopes** paste, one at a time:
@@ -56,7 +56,7 @@ Check it is the right file: the top-level key is `installed` and `redirect_uris`
     npm i -g @klodr/gmail-mcp@3.0.1
 
 **Not `npx -y`**: loom's mount deadline is 15 s and npx spends longer resolving the package, so the mount fails
-with *did not respond within 15s*. The version is whatever that command installed - upgrade by running it again.
+with _did not respond within 15s_. The version is whatever that command installed - upgrade by running it again.
 
 ## 4. The run script
 
@@ -78,8 +78,8 @@ Write `~/.loom/apps/gmail/run`, then `chmod 700` it:
     ~/.loom/apps/gmail/run auth --scopes=gmail.readonly,gmail.compose
 
 It prints an authorization URL (and the process waits on `localhost:3000` for the callback). Open the URL, pick
-the account, and approve. Two screens to expect: **“Google hasn’t verified this app”** → *Advanced* → *Go to
-<app name> (unsafe)*, and then the scope list → **Continue/Allow**. It finishes by printing
+the account, and approve. Two screens to expect: **“Google hasn’t verified this app”** → _Advanced_ → _Go to
+<app name> (unsafe)_, and then the scope list → **Continue/Allow**. It finishes by printing
 `Authentication completed successfully` and writing `credentials.json` (0600).
 
 If the URL is old (they expire), run the command again for a fresh one.

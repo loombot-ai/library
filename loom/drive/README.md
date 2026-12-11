@@ -12,7 +12,7 @@ default set is broad (read AND write across Docs/Sheets/Slides/Calendar).
 
 ## 1. In the Google Cloud project (once per project)
 
-**1a.** APIs & Services -> Library -> enable **Google Drive API** (not *Drive Activity*).
+**1a.** APIs & Services -> Library -> enable **Google Drive API** (not _Drive Activity_).
 
 **1b.** Google Auth Platform -> **Data Access** -> Add or remove scopes -> add, one at a time:
 
@@ -51,7 +51,7 @@ Install the program first: `npm i -g @jo3zik/google-drive-mcp`.
     ~/.loom/apps/drive/run auth
 
 It opens a browser (and prints the URL). The callback is `http://127.0.0.1:3100/oauth2callback`; the consent
-page shows *Google hasn't verified this app* -> Advanced -> Go to <app> (unsafe). It ends with
+page shows _Google hasn't verified this app_ -> Advanced -> Go to <app> (unsafe). It ends with
 `Authentication successful. Account 'default' is ready.` and writes `$XDG_CONFIG_HOME/google-drive-mcp/tokens.json`.
 
 ## 5. Start it, and check what was granted

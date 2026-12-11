@@ -1,34 +1,1429 @@
-# PROVENANCE
-
-from loom b8c81ac64a1b5f8450bc19058011769f7660cb07, library as of 2026-12-05
-
-Every folder under `loom/` here was written by `deno task library:publish` in the loom
-repository, at the commit above, on that date. It has TWO sources, and neither of them is this
-repository:
-
-    the 18 entry folders
-        <- loom `library.pin.json` at the commit above, which pins https://github.com/loombot-ai/library at
-           d61bf3a3b924688813df2c1adf5c56f71b6e4225
-    the 8 folders that carry a program loom RUNS
-        <- `loom/library/<folder>/` at the commit above (browser-for-online-tasks, building-a-loom-app, file-viewer, mcp, task-board, web-search, writing-a-tool-module, writing-payloads-in-repl-code)
-
-`README.md` and `LICENSE.md` at this repository's root are its own editorial files. The publish does not
-write them, and it refuses to run in a checkout that has neither.
-
-Nothing under `loom/` is edited by hand: a change made here is a change the next publish
-deletes.
-
-## How to check one file against the commit above
-
-A folder loom runs - its bytes are that commit's `loom/library/` folder, byte for byte:
-
-    git -C <a loom checkout> show <commit>:loom/library/<folder>/<file> \
-      | diff - loom/<folder>/<file>
-
-An entry - its authority is the pinned commit, so the check is that the pin still names it:
-
-    git -C <a loom checkout> show <commit>:library.pin.json        # names d61bf3a3b924688813df2c1adf5c56f71b6e4225
-
-and then, in that loom checkout, `deno task library:publish --dry`: it re-reads the pinned cache and
-these folders, compares every file the public tree should hold, and prints `nothing to change` on a tree
-that agrees with its sources. That dry run is the whole check, and it is one command.
+{
+  "what": "the system library, mirrored from loom/library in xiao-hu/loom - GENERATED, do not edit",
+  "from_loom": "77b32a9f49ca2ec20a16a1d4448f4961c3f7800a",
+  "as_of": "2026-12-11",
+  "edit_where": "https://github.com/xiao-hu/loom/tree/main/loom/library",
+  "digest": "dde65781861a3154d24732429099544747260c50210699765112d57d4ff8d4df",
+  "files": [
+    {
+      "path": "loom/AGENT.md",
+      "sha256": "862fd21ecfa15057325fd65a48f55997e90c7c61ac0776a972880eea97f900df",
+      "bytes": 33433
+    },
+    {
+      "path": "loom/README.md",
+      "sha256": "5dbf9ff6001c806f967c90852df555ab7de895caaa71b339d12b8a8f9cbd6382",
+      "bytes": 10892
+    },
+    {
+      "path": "loom/a-module-imported-by-url-is-cached/README.md",
+      "sha256": "294dd779cdd762332dd01e3b71a7f9ab9bb9ec21270e420e6dbcae9b3545378f",
+      "bytes": 3078
+    },
+    {
+      "path": "loom/a-raised-timeout-is-a-postponed-failure/README.md",
+      "sha256": "2f91ca5d09c78c77588b9f154b70a5102e784a8f58ee025d339b490c924afca3",
+      "bytes": 5996
+    },
+    {
+      "path": "loom/a-red-gate-is-a-question/README.md",
+      "sha256": "1534df3f54abaf9b326051c427936fc696456483da4ef70422a028bd4965f801",
+      "bytes": 3269
+    },
+    {
+      "path": "loom/briefing-a-subagent/README.md",
+      "sha256": "96d85284c0e0a4496d01983457c3600eadb1eecad39d94ccdb7d9c67e1ce1364",
+      "bytes": 10438
+    },
+    {
+      "path": "loom/browser-for-online-tasks/README.md",
+      "sha256": "4e6737bd49c3a6ce9472aeb85fb28f7b627cd2a4a17a15a96879bd48a75a02a0",
+      "bytes": 14964
+    },
+    {
+      "path": "loom/browser-for-online-tasks/chrome.ts",
+      "sha256": "9a0bb8af288fcab8204ad5f52e9ec350622e637f21f88c517cf2699da1a1acd4",
+      "bytes": 5403
+    },
+    {
+      "path": "loom/browser-for-online-tasks/safari.ts",
+      "sha256": "9616e6133a6c033b51f8b1119545f5fc603f31e0eb5172e81e8e48deb451880c",
+      "bytes": 3853
+    },
+    {
+      "path": "loom/build_step.ts",
+      "sha256": "9df1495c67286fcf336b89df295a8efe99bcbb60a2c1bb3c73ba8ff116a4ac32",
+      "bytes": 12365
+    },
+    {
+      "path": "loom/building-a-loom-app/README.md",
+      "sha256": "6fe6061aae22ed2a9564077a4bafd33e8c586a4344182c50b66b82aafcc6a4fc",
+      "bytes": 79413
+    },
+    {
+      "path": "loom/building-a-loom-app/app_mcp.ts",
+      "sha256": "ea29fbe118c550158c3f9eeabf037af016b174c5f4304042dc7d2edbf0ba5214",
+      "bytes": 71343
+    },
+    {
+      "path": "loom/building-a-loom-app/channel.ts",
+      "sha256": "4ac8997c187acfcba39f4d5e9a17ca5bd975866849884434201255d430e2db99",
+      "bytes": 55015
+    },
+    {
+      "path": "loom/building-a-loom-app/example-ttt/OPPONENT.md",
+      "sha256": "dfc2134109472207765a565fc4ab0f498af297f5f39c6905416f234355608943",
+      "bytes": 5239
+    },
+    {
+      "path": "loom/building-a-loom-app/example-ttt/assets/app.js",
+      "sha256": "5ff38d712fd83b17c7879003ab416944e58dea76f2ad90deae2041ae5d9d1175",
+      "bytes": 3591
+    },
+    {
+      "path": "loom/building-a-loom-app/example-ttt/assets/index.html",
+      "sha256": "01eeea90d019f7079584b3bbdaae422f05967afd3b5a3d65d798ff8bc641e400",
+      "bytes": 3759
+    },
+    {
+      "path": "loom/building-a-loom-app/example-ttt/assets/ttt.css",
+      "sha256": "167e2c63ddfa48cdca7d63981ae3eb351d733463bbb1b8c8d4200a9ca21039c6",
+      "bytes": 873
+    },
+    {
+      "path": "loom/building-a-loom-app/example-ttt/build.ts",
+      "sha256": "7c016dd9834dc4ddd0838a1971e58ed9266e700977dfbec26eedfa85e607eadc",
+      "bytes": 6251
+    },
+    {
+      "path": "loom/building-a-loom-app/example-ttt/deno.json",
+      "sha256": "54f0b0b7527efa9e93612df5711c85e172db1ba4510e4da8794ec735d46df66c",
+      "bytes": 657
+    },
+    {
+      "path": "loom/building-a-loom-app/example-ttt/rules.ts",
+      "sha256": "b71f9de207e587d218aadfcf46953514913817103608dbd8f9faded626652d84",
+      "bytes": 19145
+    },
+    {
+      "path": "loom/building-a-loom-app/example-ttt/rules_5x5.ts",
+      "sha256": "bb96345e7dc8ece298f123bb5f39802fbc83ca29cc102fe2b0b07dcf59644841",
+      "bytes": 402
+    },
+    {
+      "path": "loom/building-a-loom-app/example-ttt/src/app.js",
+      "sha256": "8460c7f29f030239eec8706c50cf1f276b74449a0b8bb94fa152a9c2c8c41a26",
+      "bytes": 29635
+    },
+    {
+      "path": "loom/building-a-loom-app/example-ttt/src/index.html",
+      "sha256": "01eeea90d019f7079584b3bbdaae422f05967afd3b5a3d65d798ff8bc641e400",
+      "bytes": 3759
+    },
+    {
+      "path": "loom/building-a-loom-app/example-ttt/src/ttt.css",
+      "sha256": "b537c169a168a95711bcb5a7cf71e0654704831339272a9d61064623cf78caab",
+      "bytes": 4323
+    },
+    {
+      "path": "loom/building-a-loom-app/example/assets/app.js",
+      "sha256": "57cb9ecfcf5e1165c730e3b3a5b34a52e562f87d3100e105f21036908a664ead",
+      "bytes": 2703
+    },
+    {
+      "path": "loom/building-a-loom-app/example/assets/index.html",
+      "sha256": "420abdbe1c865ec1dc7c59fa7c64d87fcef35aa4c5264c2fc701357d391fac8d",
+      "bytes": 2737
+    },
+    {
+      "path": "loom/building-a-loom-app/example/assets/tally.css",
+      "sha256": "405cda0a6fcd51cb9023d2346481e63e6c16485751b53551b7c9a882c63fddc8",
+      "bytes": 409
+    },
+    {
+      "path": "loom/building-a-loom-app/example/build.ts",
+      "sha256": "4c5e8438cbc35cd4608e01da469c65969c9e113ffddd5f7faaaffffd0de93f14",
+      "bytes": 3628
+    },
+    {
+      "path": "loom/building-a-loom-app/example/deno.json",
+      "sha256": "cfa5ec87015d38c1396e061e24eb5ba24e1a8d6adcc713d0ada01294534c21b5",
+      "bytes": 589
+    },
+    {
+      "path": "loom/building-a-loom-app/example/rules.ts",
+      "sha256": "3557c759ba3b27b9afe50ae15d0416e49fa2901c502f8a77ffd4a1e3ca929b10",
+      "bytes": 10347
+    },
+    {
+      "path": "loom/building-a-loom-app/example/src/app.js",
+      "sha256": "cab93881acf44fc9c9984fab842160058cb96f8271a28afd842237459e84936c",
+      "bytes": 19551
+    },
+    {
+      "path": "loom/building-a-loom-app/example/src/index.html",
+      "sha256": "420abdbe1c865ec1dc7c59fa7c64d87fcef35aa4c5264c2fc701357d391fac8d",
+      "bytes": 2737
+    },
+    {
+      "path": "loom/building-a-loom-app/example/src/tally.css",
+      "sha256": "59fa45f1d50117dcd7220cf4b202fa42825709b9b9f1d21d75f95162e542aa7d",
+      "bytes": 755
+    },
+    {
+      "path": "loom/drive/README.md",
+      "sha256": "febb10cbc974d5044975f598a75b3e76f0f768343a0936fc4576dbc1684cc126",
+      "bytes": 4255
+    },
+    {
+      "path": "loom/driving-a-browser-over-webdriver/README.md",
+      "sha256": "b081d2c94c1eb5e5a062fa4c3939f9efe8560f097060f8b8d676cef5175a5c8b",
+      "bytes": 4915
+    },
+    {
+      "path": "loom/file-viewer/README.md",
+      "sha256": "0855cd55967d3efccbd66fbc66f1667a15822168750d246e4d90adecd84063b8",
+      "bytes": 69467
+    },
+    {
+      "path": "loom/file-viewer/assets/app.js",
+      "sha256": "50c18f14fa053d230d1d6d8009f82e32fcafcd9f3a3085292908ba47556f0fc7",
+      "bytes": 23964
+    },
+    {
+      "path": "loom/file-viewer/assets/code.js",
+      "sha256": "142f8c6f5a4c72f79e67de69ada01ed6e043051e1089cf91f23e17f875dea5f5",
+      "bytes": 6543
+    },
+    {
+      "path": "loom/file-viewer/assets/codemirror.LICENSE.txt",
+      "sha256": "f714f45ca1a535360a1ddf020b3e31866c41c560db942ee23ff89f29d5442ab5",
+      "bytes": 12709
+    },
+    {
+      "path": "loom/file-viewer/assets/codemirror.js",
+      "sha256": "6879291552ca1e04d732789fe5ae286adf6b14ca254cf36aea90c6cb226ca9a4",
+      "bytes": 752393
+    },
+    {
+      "path": "loom/file-viewer/assets/index.html",
+      "sha256": "b7fdab41afaa8a1525e0e64d6f05bf186d7fe8ca497225725eb69025c04be935",
+      "bytes": 6952
+    },
+    {
+      "path": "loom/file-viewer/assets/viewer.css",
+      "sha256": "4f9255e6451a0a6f7fabce6922a33f833c4d1e28f699c03ed72909ff1e483c28",
+      "bytes": 4633
+    },
+    {
+      "path": "loom/file-viewer/build.ts",
+      "sha256": "262f293363f773355b7b0acdd9e95a91228ac6654d685ea774279f528e500910",
+      "bytes": 11066
+    },
+    {
+      "path": "loom/file-viewer/deno.json",
+      "sha256": "a7b1f88cd42c1a05d0de09fa88ea75697091e41ad483114349858943e33e7faa",
+      "bytes": 709
+    },
+    {
+      "path": "loom/file-viewer/download.ts",
+      "sha256": "553de2e32fe4f14aec9f68ecad8abb78361d7f4fec487dc31df42340e974dd53",
+      "bytes": 8689
+    },
+    {
+      "path": "loom/file-viewer/files.ts",
+      "sha256": "ce44bbbca6229418ddec542adf405347129043c0cce477c308d678f98924119f",
+      "bytes": 29731
+    },
+    {
+      "path": "loom/file-viewer/render.ts",
+      "sha256": "4bd9f1fde2fd2fbc3930cbf476882de04a47367683ffbf4c204a44fd28042dfe",
+      "bytes": 15668
+    },
+    {
+      "path": "loom/file-viewer/src/app.js",
+      "sha256": "bcf469c253c53d1932e61c3d5783acec98ed9bbbca1a9041e25e83b1ad654ee5",
+      "bytes": 139824
+    },
+    {
+      "path": "loom/file-viewer/src/code.js",
+      "sha256": "b9938fca3b0f1582451302b475b5ad29d871de352103b2487ea9b3f90c9d78d6",
+      "bytes": 13363
+    },
+    {
+      "path": "loom/file-viewer/src/index.html",
+      "sha256": "b7fdab41afaa8a1525e0e64d6f05bf186d7fe8ca497225725eb69025c04be935",
+      "bytes": 6952
+    },
+    {
+      "path": "loom/file-viewer/src/viewer.css",
+      "sha256": "d45e481007708519d7d4c1604f2c4956fb463162a16d9ff38c90ac5fbb4a8441",
+      "bytes": 22437
+    },
+    {
+      "path": "loom/file-viewer/vendor/build.sh",
+      "sha256": "2f8f1b9570eaf266a829aba8b1c8f6f40ae40edf077ceea6ed001c8e82f64d92",
+      "bytes": 2466
+    },
+    {
+      "path": "loom/file-viewer/vendor/codemirror.LICENSE.txt",
+      "sha256": "f714f45ca1a535360a1ddf020b3e31866c41c560db942ee23ff89f29d5442ab5",
+      "bytes": 12709
+    },
+    {
+      "path": "loom/file-viewer/vendor/codemirror.js",
+      "sha256": "6879291552ca1e04d732789fe5ae286adf6b14ca254cf36aea90c6cb226ca9a4",
+      "bytes": 752393
+    },
+    {
+      "path": "loom/file-viewer/vendor/entry.js",
+      "sha256": "de2a0cb7f5729f05320409b9f846372a8d3bd93b68596b7a3b08315261da8adb",
+      "bytes": 1671
+    },
+    {
+      "path": "loom/file-viewer/vendor/package-lock.json",
+      "sha256": "0bdf7c53099c6d3a928a2efa686358a6abea6329613a742c35dc91eaa222a07a",
+      "bytes": 29308
+    },
+    {
+      "path": "loom/file-viewer/vendor/package.json",
+      "sha256": "624dd037c630161b541a787a6edde263d2ee08ad9b153ccc8570f274d23ce48e",
+      "bytes": 780
+    },
+    {
+      "path": "loom/file-viewer/viewer_mcp.ts",
+      "sha256": "9fcfccfef8b88cb6c0a80d1e25d73c81e5dbbb98e3687a9e3343ada7cc8b9e05",
+      "bytes": 76197
+    },
+    {
+      "path": "loom/forcing-compaction/README.md",
+      "sha256": "787a6acc3361bc50443106522f3ea2ee0c634342f39ca5dc68f93e3794ce7485",
+      "bytes": 4067
+    },
+    {
+      "path": "loom/gmail/README.md",
+      "sha256": "f53951f70edaed485aee535d849a1d9c25dbf217a410e4fcbbb9820c57a7e0ac",
+      "bytes": 5397
+    },
+    {
+      "path": "loom/loom-itself/README.md",
+      "sha256": "3294acadee42327e7ba6072250b7a01175dde5003f7f4e767849d6cb0b0fa9af",
+      "bytes": 4963
+    },
+    {
+      "path": "loom/mcp/README.md",
+      "sha256": "195ad0105ed7eb4c12bfda9a8ffd2948d780e8cc5955c669119e41da04a5a00c",
+      "bytes": 9373
+    },
+    {
+      "path": "loom/mcp/deno.json",
+      "sha256": "c9a014cf486f32339f4c06e76fa0b3decac4bc08fbd075364b85e467fc77945a",
+      "bytes": 59
+    },
+    {
+      "path": "loom/mcp/deno.lock",
+      "sha256": "4d848e9e5f9cfba3fb2f1baa45d1c1e0b442b7210c5c333f387ab025a92eb232",
+      "bytes": 282
+    },
+    {
+      "path": "loom/mcp/library_mcp.ts",
+      "sha256": "b6a6dfc387c64c9621a72b9362145510160c8ed82a96be54663be34d237fee80",
+      "bytes": 22349
+    },
+    {
+      "path": "loom/mcp/share.ts",
+      "sha256": "a5cf33ae4d33d1cb43d8c77a95e8ead74fde28778a65427ae2c9bc9ae62a3b45",
+      "bytes": 23977
+    },
+    {
+      "path": "loom/mcp/wire.ts",
+      "sha256": "0268b09153ac6474ce6cdf9d35429a246a49bdae98a5752d030265c0060e61a3",
+      "bytes": 30100
+    },
+    {
+      "path": "loom/modes-in-loom/README.md",
+      "sha256": "a15f5d9aff0965440a6a44c829ac7fa7b26f4d2aac39fdd73fa0cac88c9c699b",
+      "bytes": 50055
+    },
+    {
+      "path": "loom/parallel-agents-one-repo/README.md",
+      "sha256": "22391457802fb96f219d5e19731db176d0bbdf3d14a7d7bb81901172c2d5bf20",
+      "bytes": 18884
+    },
+    {
+      "path": "loom/prompt-cache-cost-and-ttl/README.md",
+      "sha256": "8084c90396a41ddb0e3f1cd4dc1c6f8c7549fe6650743ea3faa1532bf9097af2",
+      "bytes": 10161
+    },
+    {
+      "path": "loom/reading-a-pdf/PDFJS-LICENSE",
+      "sha256": "0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594",
+      "bytes": 10174
+    },
+    {
+      "path": "loom/reading-a-pdf/README.md",
+      "sha256": "454f82be1f00311265e9c4139ee70b4409e7220f8ce085d1df75d50c536dd006",
+      "bytes": 5982
+    },
+    {
+      "path": "loom/reading-a-pdf/cmaps/78-EUC-H.bcmap",
+      "sha256": "d92a261336dc18b8c03a46eb4d462382d33f4338fa195d303256b2031434c874",
+      "bytes": 2404
+    },
+    {
+      "path": "loom/reading-a-pdf/cmaps/78-EUC-V.bcmap",
+      "sha256": "61670bebc4e4827b67230c054fd0d820d6e30c3584d02e386804e62bbedc032a",
+      "bytes": 173
+    },
+    {
+      "path": "loom/reading-a-pdf/cmaps/78-H.bcmap",
+      "sha256": "ece6415b853d61e1b2560165151407d35cf16e6556932b85a13ea75276b77402",
+      "bytes": 2379
+    },
+    {
+      "path": "loom/reading-a-pdf/cmaps/78-RKSJ-H.bcmap",
+      "sha256": "696b1f973c97623496703809eaaa5f9b40696c77540057413f4b826a08edfa7b",
+      "bytes": 2398
+    },
+    {
+      "path": "loom/reading-a-pdf/cmaps/78-RKSJ-V.bcmap",
+      "sha256": "53cb6d560ab377da48cf65d6dcacb0bdb31f13fab7066c580de38c12a73a7ff9",
+      "bytes": 173
+    },
+    {
+      "path": "loom/reading-a-pdf/cmaps/78-V.bcmap",
+      "sha256": "289000f02fd34872b6975503217f33abae6bee676e7d28f640473a67c8db1712",
+      "bytes": 169
+    },
+    {
+      "path": "loom/reading-a-pdf/cmaps/78ms-RKSJ-H.bcmap",
+      "sha256": "a2442595218f5f8bd8e1b42188e368587d876cfe0cc4cd87196f077c878f72e2",
+      "bytes": 2651
+    },
+    {
+      "path": "loom/reading-a-pdf/cmaps/78ms-RKSJ-V.bcmap",
+      "sha256": "f8ddceba96bfd9d3740bd1789ee30d1f47c78371520a8084f71f7df58f19be0b",
+      "bytes": 290
+    },
+    {
+      "path": "loom/reading-a-pdf/cmaps/83pv-RKSJ-H.bcmap",
+      "sha256": "44040051ec818fe09b9703472bea72efd2759d5eeb5ff0d77c718d6bb5e6d1df",
+      "bytes": 905
+    },
+    {
+      "path": "loom/reading-a-pdf/cmaps/90ms-RKSJ-H.bcmap",
+      "sha256": "c13e043e85ff715b75bb03801e8fd0fb8f3a75e4a48496faa6baaf92b5b48ba1",
+      "bytes": 721
+    },
+    {
+      "path": "loom/reading-a-pdf/cmaps/90ms-RKSJ-V.bcmap",
+      "sha256": "499bb916ce1adbe4289b6e5811f4dc20eb238cdc2ffad20cf26ae56716885bab",
+      "bytes": 290
+    },
+    {
+      "path": "loom/reading-a-pdf/cmaps/90msp-RKSJ-H.bcmap",
+      "sha256": "7b8b3b8bbf821702e9a4df9f3596ce292380c8c1b0925dedadbb4e4b2d80498b",
+      "bytes": 715
+    },
+    {
+      "path": "loom/reading-a-pdf/cmaps/90msp-RKSJ-V.bcmap",
+      "sha256": "6296c2b5c07dca8128e96d5296d621a3268803d4fa0e5812a21e52fe2802aacb",
+      "bytes": 291
+    },
+    {
+      "path": "loom/reading-a-pdf/cmaps/90pv-RKSJ-H.bcmap",
+      "sha256": "fb5103f03d3a34547e18d316e52b6d9b26e485c662999222f84d2ba54c2e4fa8",
+      "bytes": 982
+    },
+    {
+      "path": "loom/reading-a-pdf/cmaps/90pv-RKSJ-V.bcmap",
+      "sha256": "7bcb5ad2ba55b9662ce379e16c2d9cc2b82d621a579807353741172e4af615c2",
+      "bytes": 260
+    },
+    {
+      "path": "loom/reading-a-pdf/cmaps/Add-H.bcmap",
+      "sha256": "a2ffab28b990998181bcca9b0e914bb2207820f100ae31d5c469444892e5ad8e",
+      "bytes": 2419
+    },
+    {
+      "path": "loom/reading-a-pdf/cmaps/Add-RKSJ-H.bcmap",
+      "sha256": "b29f4b52e2465d0485856d5e69f1ba69927deb2848d8fd328c8035583b35bb7e",
+      "bytes": 2413
+    },
+    {
+      "path": "loom/reading-a-pdf/cmaps/Add-RKSJ-V.bcmap",
+      "sha256": "2aa2232c283a3f5d0997c2834a36cead0b79ce2657944cfeed08140c293460ff",
+      "bytes": 287
+    },
+    {
+      "path": "loom/reading-a-pdf/cmaps/Add-V.bcmap",
+      "sha256": "25125d3b1be64e86b2df5b3344170b45a42bcaa0b46e43a34314ef73c166e542",
+      "bytes": 282
+    },
+    {
+      "path": "loom/reading-a-pdf/cmaps/Adobe-CNS1-0.bcmap",
+      "sha256": "8c65be9d51a9f269a547dc12460707aaf4031ab67ebe8a2900f4b4cc6b3e450e",
+      "bytes": 317
+    },
+    {
+      "path": "loom/reading-a-pdf/cmaps/Adobe-CNS1-1.bcmap",
+      "sha256": "73152bc1a59cc594b414ac6068be48e5512b96ae85920c40e32a99269fdb0c04",
+      "bytes": 371
+    },
+    {
+      "path": "loom/reading-a-pdf/cmaps/Adobe-CNS1-2.bcmap",
+      "sha256": "a1b8d353bdef9584c820464e8f1c9e2013d64ebf433cba0aa831dddf515818c2",
+      "bytes": 376
+    },
+    {
+      "path": "loom/reading-a-pdf/cmaps/Adobe-CNS1-3.bcmap",
+      "sha256": "2ffc0c75c79fafde506163d3c08c390d183251009f3fbf6ae50d1167d14b9570",
+      "bytes": 401
+    },
+    {
+      "path": "loom/reading-a-pdf/cmaps/Adobe-CNS1-4.bcmap",
+      "sha256": "98a1f470c878c6b9691a4d7aef776af8ac9b55f5587c9fafa00547f3bf655716",
+      "bytes": 405
+    },
+    {
+      "path": "loom/reading-a-pdf/cmaps/Adobe-CNS1-5.bcmap",
+      "sha256": "ddd6e29955eb8cb545f2ebd09c628c3bbda5023256eda1b728f743c75fb77829",
+      "bytes": 406
+    },
+    {
+      "path": "loom/reading-a-pdf/cmaps/Adobe-CNS1-6.bcmap",
+      "sha256": "317bb2db71e0e5b7b0c47b75de1da915c2e22f65f0c0861507f9ca7ba238f8a2",
+      "bytes": 406
+    },
+    {
+      "path": "loom/reading-a-pdf/cmaps/Adobe-CNS1-UCS2.bcmap",
+      "sha256": "e665837f2197c6bd08cd8955ad4d6932cee2398e2e328b25b00e6bfb3bd72af9",
+      "bytes": 41193
+    },
+    {
+      "path": "loom/reading-a-pdf/cmaps/Adobe-GB1-0.bcmap",
+      "sha256": "8b81cce8a11d510e505704953cfa4e4ab080c1a0cab991145a3512ee433946b9",
+      "bytes": 217
+    },
+    {
+      "path": "loom/reading-a-pdf/cmaps/Adobe-GB1-1.bcmap",
+      "sha256": "0426983081788ec7202703e71f1efa4b860f75b936994236010b39d89251a81e",
+      "bytes": 250
+    },
+    {
+      "path": "loom/reading-a-pdf/cmaps/Adobe-GB1-2.bcmap",
+      "sha256": "e67b37a83b160ab3831306a71a605893b24454ee81ac9b6123bf2d3984d268d5",
+      "bytes": 465
+    },
+    {
+      "path": "loom/reading-a-pdf/cmaps/Adobe-GB1-3.bcmap",
+      "sha256": "aa299afc3e12a28726147305f191be28c7498078c8b182ece7886ac79cd99078",
+      "bytes": 470
+    },
+    {
+      "path": "loom/reading-a-pdf/cmaps/Adobe-GB1-4.bcmap",
+      "sha256": "8fbd7d74c2ddb1350c1cecce54a73fde3f5453093d4bed445283ec0033d2097f",
+      "bytes": 601
+    },
+    {
+      "path": "loom/reading-a-pdf/cmaps/Adobe-GB1-5.bcmap",
+      "sha256": "c22cb2fcff24112fa31dab2111bdc51957006576d31aad5a25e67793ac01428c",
+      "bytes": 625
+    },
+    {
+      "path": "loom/reading-a-pdf/cmaps/Adobe-GB1-UCS2.bcmap",
+      "sha256": "20507620260c0c935c35afc1e70e5888aa7125d5ec7ffc03cef1959feb2c1641",
+      "bytes": 33974
+    },
+    {
+      "path": "loom/reading-a-pdf/cmaps/Adobe-Japan1-0.bcmap",
+      "sha256": "464f08905236f5703b1f5cf8358767c8b18e6bcc808840d081f1de2c7ab38134",
+      "bytes": 225
+    },
+    {
+      "path": "loom/reading-a-pdf/cmaps/Adobe-Japan1-1.bcmap",
+      "sha256": "4c823848722187d1ffe75ae3f5f9126ccd2d7895a05fad14c919fb119e037008",
+      "bytes": 226
+    },
+    {
+      "path": "loom/reading-a-pdf/cmaps/Adobe-Japan1-2.bcmap",
+      "sha256": "7810fb808e367e70429e90a9478fe6a3fdc3e214f25c7582ce9c2da6a242315c",
+      "bytes": 233
+    },
+    {
+      "path": "loom/reading-a-pdf/cmaps/Adobe-Japan1-3.bcmap",
+      "sha256": "84deb1828711ad3d390c9899c38abce1bf619d65ff7bf1a326ec95acc45f08f8",
+      "bytes": 242
+    },
+    {
+      "path": "loom/reading-a-pdf/cmaps/Adobe-Japan1-4.bcmap",
+      "sha256": "3f8a4f974919c2b8bae5d10175ffa2673be140481e00840542c85d48ef184067",
+      "bytes": 337
+    },
+    {
+      "path": "loom/reading-a-pdf/cmaps/Adobe-Japan1-5.bcmap",
+      "sha256": "1d3ce4ff28d977f8cf37a912ae4ec811f4175c3167b1ec0b2567feec3e79e1db",
+      "bytes": 430
+    },
+    {
+      "path": "loom/reading-a-pdf/cmaps/Adobe-Japan1-6.bcmap",
+      "sha256": "5609797b9401b30be72ef9645da62a87829f058c3be4b5c623383119f584b1d9",
+      "bytes": 485
+    },
+    {
+      "path": "loom/reading-a-pdf/cmaps/Adobe-Japan1-UCS2.bcmap",
+      "sha256": "66c5d0dc4964f4093e77b194023f3a0f689324028ec8330e1e1d0570bcba7c2f",
+      "bytes": 40951
+    },
+    {
+      "path": "loom/reading-a-pdf/cmaps/Adobe-Korea1-0.bcmap",
+      "sha256": "dfb8c3874f0e5a8c3acf597d2c12d2b63e90bc5e4f0fce990ec4c56077d80b32",
+      "bytes": 241
+    },
+    {
+      "path": "loom/reading-a-pdf/cmaps/Adobe-Korea1-1.bcmap",
+      "sha256": "62f277b7b1c441c007797ae707d5c37258d029ce4661a2b911e2e1ee35e6adc1",
+      "bytes": 386
+    },
+    {
+      "path": "loom/reading-a-pdf/cmaps/Adobe-Korea1-2.bcmap",
+      "sha256": "1d77068af462f96d7ad28ad7e7d43eef6423c685b479d7dc25ff5df38db0380d",
+      "bytes": 391
+    },
+    {
+      "path": "loom/reading-a-pdf/cmaps/Adobe-Korea1-UCS2.bcmap",
+      "sha256": "857b723088be97255053562bfa41bd1075a7f7910d3bab59a0645c8bbc7060ff",
+      "bytes": 23293
+    },
+    {
+      "path": "loom/reading-a-pdf/cmaps/B5-H.bcmap",
+      "sha256": "718ad0ffbef4c34f8f3f31292c462e519cd567a5511fc8b346c60010d64f4ef9",
+      "bytes": 1086
+    },
+    {
+      "path": "loom/reading-a-pdf/cmaps/B5-V.bcmap",
+      "sha256": "b5c37383517477620ced927b6b4ffd4f4cc6230d8051b5b46a21d6768e07f7d8",
+      "bytes": 142
+    },
+    {
+      "path": "loom/reading-a-pdf/cmaps/B5pc-H.bcmap",
+      "sha256": "bab6028aead1d6149400e904ab10cfd319082d826473ed4c582c8eeed920f17e",
+      "bytes": 1099
+    },
+    {
+      "path": "loom/reading-a-pdf/cmaps/B5pc-V.bcmap",
+      "sha256": "41543142b9767f3b76133899fc8453282b01ad3c653acaeea42d78c5a7d08c63",
+      "bytes": 144
+    },
+    {
+      "path": "loom/reading-a-pdf/cmaps/CNS-EUC-H.bcmap",
+      "sha256": "e8f89cd61e6486b948205da46499d659ed0aed949b7095fd3c8e95ffe2b0e7a9",
+      "bytes": 1780
+    },
+    {
+      "path": "loom/reading-a-pdf/cmaps/CNS-EUC-V.bcmap",
+      "sha256": "cae422bec2ac6dbe86bf921cec942bacd2d0b733ffcca5f91b3ba14e917025a0",
+      "bytes": 1920
+    },
+    {
+      "path": "loom/reading-a-pdf/cmaps/CNS1-H.bcmap",
+      "sha256": "e8487971ab20cd16f3de3e8ac56ec994b72b658ad113f2818239dfd5108f501a",
+      "bytes": 706
+    },
+    {
+      "path": "loom/reading-a-pdf/cmaps/CNS1-V.bcmap",
+      "sha256": "42df8076aaa7574505e7304af83a3323ec032c4177d64b1309db8c043d594a8a",
+      "bytes": 143
+    },
+    {
+      "path": "loom/reading-a-pdf/cmaps/CNS2-H.bcmap",
+      "sha256": "bc6024d274d440f0625c69e25f37036ef6cb6689432ceaa160d3432a2a716ca7",
+      "bytes": 504
+    },
+    {
+      "path": "loom/reading-a-pdf/cmaps/CNS2-V.bcmap",
+      "sha256": "2e4f70a8afd23a121030fc2e5b5f3816e903b11e7ba8b8c09654b31c80399c38",
+      "bytes": 93
+    },
+    {
+      "path": "loom/reading-a-pdf/cmaps/ETHK-B5-H.bcmap",
+      "sha256": "d2f10fa519336bc4efcc7b6deb9604b75429946b40d82e311cb3a97a1994c89a",
+      "bytes": 4426
+    },
+    {
+      "path": "loom/reading-a-pdf/cmaps/ETHK-B5-V.bcmap",
+      "sha256": "1fea3fd0d9f0f679f80505800851ef2e4131d81127e18c006938ffa2f4c8b247",
+      "bytes": 158
+    },
+    {
+      "path": "loom/reading-a-pdf/cmaps/ETen-B5-H.bcmap",
+      "sha256": "87ee6b3f5bfda5fe26fa35431264c7d73070d10dbbf398a75185d63ae322c18d",
+      "bytes": 1125
+    },
+    {
+      "path": "loom/reading-a-pdf/cmaps/ETen-B5-V.bcmap",
+      "sha256": "47dc0d2c21e3bde317947aec1675ceabc1d5460a60bf9c24334b8c407a17172c",
+      "bytes": 158
+    },
+    {
+      "path": "loom/reading-a-pdf/cmaps/ETenms-B5-H.bcmap",
+      "sha256": "d5f5a73da4173b7da9a3a20e16f26f9cd5d12deb1553409919e0cec6fd37fdee",
+      "bytes": 101
+    },
+    {
+      "path": "loom/reading-a-pdf/cmaps/ETenms-B5-V.bcmap",
+      "sha256": "18252fca90f472f479af1bddd60d6ab51c8e1b55dcf6845951426504934543e0",
+      "bytes": 172
+    },
+    {
+      "path": "loom/reading-a-pdf/cmaps/EUC-H.bcmap",
+      "sha256": "f9939cd57fccdc65c5d9f4c205fd497ebdbd283643308da5663801a8c1d9c595",
+      "bytes": 578
+    },
+    {
+      "path": "loom/reading-a-pdf/cmaps/EUC-V.bcmap",
+      "sha256": "1283a50a706507c4436da83ede9ad7a4440be25378f2e96f6c81a430081426a3",
+      "bytes": 170
+    },
+    {
+      "path": "loom/reading-a-pdf/cmaps/Ext-H.bcmap",
+      "sha256": "4000ed4e61a1c668ef453bbd0603cfa383defa793abd46a57ed870d7f527350b",
+      "bytes": 2536
+    },
+    {
+      "path": "loom/reading-a-pdf/cmaps/Ext-RKSJ-H.bcmap",
+      "sha256": "e0d2f0df337660e73813238dd4a725f11f0621b90f3273857db253d0e7694caa",
+      "bytes": 2542
+    },
+    {
+      "path": "loom/reading-a-pdf/cmaps/Ext-RKSJ-V.bcmap",
+      "sha256": "f617a22b6d67febb187990952006c91a9f5a4db21155d268c656252d0c21985d",
+      "bytes": 218
+    },
+    {
+      "path": "loom/reading-a-pdf/cmaps/Ext-V.bcmap",
+      "sha256": "c2087fb845a9e3acea0c2922cd40e6af67e11957bec74dcd597f1285edd490ce",
+      "bytes": 215
+    },
+    {
+      "path": "loom/reading-a-pdf/cmaps/GB-EUC-H.bcmap",
+      "sha256": "928bad06fd84a48f5ba7150d7716609119fb660f2aaa73eccad81ddab9b9d203",
+      "bytes": 549
+    },
+    {
+      "path": "loom/reading-a-pdf/cmaps/GB-EUC-V.bcmap",
+      "sha256": "a9ad88ac2479da529b16dc48abc5952332e27bc355335f91df5729a587533324",
+      "bytes": 179
+    },
+    {
+      "path": "loom/reading-a-pdf/cmaps/GB-H.bcmap",
+      "sha256": "1018c777a8910b5bb46d7d54a4aee9d51ca5cff8addb2b41c969d9101cb3fd1c",
+      "bytes": 528
+    },
+    {
+      "path": "loom/reading-a-pdf/cmaps/GB-V.bcmap",
+      "sha256": "0b96789143c0bbf9f1641ae7165b3456dccd14dabffcbb0bd654d5bf6f94f863",
+      "bytes": 175
+    },
+    {
+      "path": "loom/reading-a-pdf/cmaps/GBK-EUC-H.bcmap",
+      "sha256": "2103fed28650ede096a2281104a1a8a4304dae0db414342c636867522307123b",
+      "bytes": 14692
+    },
+    {
+      "path": "loom/reading-a-pdf/cmaps/GBK-EUC-V.bcmap",
+      "sha256": "a7fd35dd14d9dbdb955f34e6c0630618b6620dfd09d4283b2f65a65ce77fcaea",
+      "bytes": 180
+    },
+    {
+      "path": "loom/reading-a-pdf/cmaps/GBK2K-H.bcmap",
+      "sha256": "3d919ae72af16c5cc6846ec87a4326a9f125e493c59d3628429d35c2c95fe8c4",
+      "bytes": 19662
+    },
+    {
+      "path": "loom/reading-a-pdf/cmaps/GBK2K-V.bcmap",
+      "sha256": "b927fdfd595c07ce9158bf2ec13f4641b2e83b01c70989dadfabd6ed7c6ac2dc",
+      "bytes": 219
+    },
+    {
+      "path": "loom/reading-a-pdf/cmaps/GBKp-EUC-H.bcmap",
+      "sha256": "d15ebd8e81fb4fe8a244f1b1e877922e03500ac69eddf5001093e502430451d2",
+      "bytes": 14686
+    },
+    {
+      "path": "loom/reading-a-pdf/cmaps/GBKp-EUC-V.bcmap",
+      "sha256": "fdc736d46e642625dccc8ad8c59f2c69fc7db7a13f2e799c6c6b779e707bb97a",
+      "bytes": 181
+    },
+    {
+      "path": "loom/reading-a-pdf/cmaps/GBT-EUC-H.bcmap",
+      "sha256": "dc5f44e48a39f3367ae28665027d8ab1d8cedb5a9dcc5068a900acd6709f60f9",
+      "bytes": 7290
+    },
+    {
+      "path": "loom/reading-a-pdf/cmaps/GBT-EUC-V.bcmap",
+      "sha256": "a1ad24e63653b8aa388c18fa5e498f007564e43dde699a9f91ccb4645c999be8",
+      "bytes": 180
+    },
+    {
+      "path": "loom/reading-a-pdf/cmaps/GBT-H.bcmap",
+      "sha256": "8afda745a505763f3ff54c8126eeb48ef376ea9ed07d9f42ff9a22c5c547ec57",
+      "bytes": 7269
+    },
+    {
+      "path": "loom/reading-a-pdf/cmaps/GBT-V.bcmap",
+      "sha256": "cdc2ec5c3c7c7033290c9a8894878202f08674eb9b1ae7d36218430326768771",
+      "bytes": 176
+    },
+    {
+      "path": "loom/reading-a-pdf/cmaps/GBTpc-EUC-H.bcmap",
+      "sha256": "7b23e2f7bfdb6c918f567b7324bf858f398bd8cd5f268d74ece19a3c91bf4f32",
+      "bytes": 7298
+    },
+    {
+      "path": "loom/reading-a-pdf/cmaps/GBTpc-EUC-V.bcmap",
+      "sha256": "d7a1b13ead9ab511cf2cd01de6ce8b02aa8e8767e84895337d7a3b67f039f93b",
+      "bytes": 182
+    },
+    {
+      "path": "loom/reading-a-pdf/cmaps/GBpc-EUC-H.bcmap",
+      "sha256": "3c4a4eb82f05abe51f6650985c630e180438bfdd491318f5d20d2ec29236e1c3",
+      "bytes": 557
+    },
+    {
+      "path": "loom/reading-a-pdf/cmaps/GBpc-EUC-V.bcmap",
+      "sha256": "215bdfa2842705624b4cf4cd29b8e3c720f1e192365e0305c11030a424c84d7c",
+      "bytes": 181
+    },
+    {
+      "path": "loom/reading-a-pdf/cmaps/H.bcmap",
+      "sha256": "a0233e21047ec00b852125b243cbcf30abee511155b6d8159c24f944384bc9ee",
+      "bytes": 553
+    },
+    {
+      "path": "loom/reading-a-pdf/cmaps/HKdla-B5-H.bcmap",
+      "sha256": "5242bce18fb13ab4cc59b146a03eba36e4ce42667eeff09e10981a9d2aa4996b",
+      "bytes": 2654
+    },
+    {
+      "path": "loom/reading-a-pdf/cmaps/HKdla-B5-V.bcmap",
+      "sha256": "2e0537f786c0791d41a925f72bad2d4e7268aa6cbf15a1400a722672cec38e2c",
+      "bytes": 148
+    },
+    {
+      "path": "loom/reading-a-pdf/cmaps/HKdlb-B5-H.bcmap",
+      "sha256": "fdc8159984bf5dbe475c0d5dfcb621ecee4dea07c38c668bd77f4c679e23b9b3",
+      "bytes": 2414
+    },
+    {
+      "path": "loom/reading-a-pdf/cmaps/HKdlb-B5-V.bcmap",
+      "sha256": "b249eb9dcb915ab45057c5d4d7aa55ef88d0efbb092af6bae0b2d4705d139abf",
+      "bytes": 148
+    },
+    {
+      "path": "loom/reading-a-pdf/cmaps/HKgccs-B5-H.bcmap",
+      "sha256": "ab64c7fc5e9b2e97750cc4f269b0da14fd8649e49151b7598c8df86599bac591",
+      "bytes": 2292
+    },
+    {
+      "path": "loom/reading-a-pdf/cmaps/HKgccs-B5-V.bcmap",
+      "sha256": "02ebdf7cdffb5395fb21091cd58a013a18ae5388922822f9dc6292ef16b98956",
+      "bytes": 149
+    },
+    {
+      "path": "loom/reading-a-pdf/cmaps/HKm314-B5-H.bcmap",
+      "sha256": "bfd8bbde6b36a9da4c1c902c74121a30d9807a7079a00eeea218be6adc223cef",
+      "bytes": 1772
+    },
+    {
+      "path": "loom/reading-a-pdf/cmaps/HKm314-B5-V.bcmap",
+      "sha256": "2a64a815cfb6fdd480674a868762e3d161fda17543b20c9209978559f0667164",
+      "bytes": 149
+    },
+    {
+      "path": "loom/reading-a-pdf/cmaps/HKm471-B5-H.bcmap",
+      "sha256": "49d7c037758826b5b6c0fa329c35bbf25d3943197754e72ecd30c6fb04d745e6",
+      "bytes": 2171
+    },
+    {
+      "path": "loom/reading-a-pdf/cmaps/HKm471-B5-V.bcmap",
+      "sha256": "be24c109e78aa4fe3c1f27d30aab3ed0741e783fa1b6b6c2719741072b54b132",
+      "bytes": 149
+    },
+    {
+      "path": "loom/reading-a-pdf/cmaps/HKscs-B5-H.bcmap",
+      "sha256": "08599378f41d96b40537adef6e6edcc4a787bc63f5accf47c026df4905a13914",
+      "bytes": 4437
+    },
+    {
+      "path": "loom/reading-a-pdf/cmaps/HKscs-B5-V.bcmap",
+      "sha256": "d073542b7dad1c4cbf01c1af5f0cd13218d1281a491956e310c55702fc8705c4",
+      "bytes": 159
+    },
+    {
+      "path": "loom/reading-a-pdf/cmaps/Hankaku.bcmap",
+      "sha256": "b454701f7aecd7856769016dfd04ca64280a060f2c67a2466d50b4395d24974e",
+      "bytes": 132
+    },
+    {
+      "path": "loom/reading-a-pdf/cmaps/Hiragana.bcmap",
+      "sha256": "2ed669394756dd9458651cd9995ab29ab691ecb7686659003306cdf22767a414",
+      "bytes": 124
+    },
+    {
+      "path": "loom/reading-a-pdf/cmaps/KSC-EUC-H.bcmap",
+      "sha256": "6784e16dbc5861c036c23d3e55f0d4ba0975a3e464da0ee8e49bcfff0be070c4",
+      "bytes": 1848
+    },
+    {
+      "path": "loom/reading-a-pdf/cmaps/KSC-EUC-V.bcmap",
+      "sha256": "fdb36bad85e9924823d49db374067988e024cf80fc894711f2c9178951cbbe95",
+      "bytes": 164
+    },
+    {
+      "path": "loom/reading-a-pdf/cmaps/KSC-H.bcmap",
+      "sha256": "c1f6d61f1d3304fd539a65ae72624fa567ecc3853bf52e283958a7a2515b3eee",
+      "bytes": 1831
+    },
+    {
+      "path": "loom/reading-a-pdf/cmaps/KSC-Johab-H.bcmap",
+      "sha256": "939993d213f68db763bf156217c217ae23af082b91a0eacecf3d11eb4ff8ef8c",
+      "bytes": 16791
+    },
+    {
+      "path": "loom/reading-a-pdf/cmaps/KSC-Johab-V.bcmap",
+      "sha256": "5d61967aac0e666def721e8b8d0fed8f95a879a14f2e76ce516c3d11c621e519",
+      "bytes": 166
+    },
+    {
+      "path": "loom/reading-a-pdf/cmaps/KSC-V.bcmap",
+      "sha256": "d7da5afd9f1fe74816d79c9325f0139a4efb6438664ebfdf9a7aa92f3034360f",
+      "bytes": 160
+    },
+    {
+      "path": "loom/reading-a-pdf/cmaps/KSCms-UHC-H.bcmap",
+      "sha256": "5b70d8f6a4fa9e2283dc649f0ff95d906d56efbee50a20e8d2faec3a8fed078e",
+      "bytes": 2787
+    },
+    {
+      "path": "loom/reading-a-pdf/cmaps/KSCms-UHC-HW-H.bcmap",
+      "sha256": "a5e6ba22aceb02fdedee11bfb9ed138463d89e85b87810b9f075b469d936f8ec",
+      "bytes": 2789
+    },
+    {
+      "path": "loom/reading-a-pdf/cmaps/KSCms-UHC-HW-V.bcmap",
+      "sha256": "890332a6a26880d463a12f2a6ff048bf9cf7e45077cfb1ca8815b89baa7bf411",
+      "bytes": 169
+    },
+    {
+      "path": "loom/reading-a-pdf/cmaps/KSCms-UHC-V.bcmap",
+      "sha256": "1631b531c9a40c8cbe24c2317dba107362e49fa6e18af620414d627c111d570c",
+      "bytes": 166
+    },
+    {
+      "path": "loom/reading-a-pdf/cmaps/KSCpc-EUC-H.bcmap",
+      "sha256": "709480682c55cedbb0124b9960d78e28febeee0df2e34607d61aac6601647ec7",
+      "bytes": 2024
+    },
+    {
+      "path": "loom/reading-a-pdf/cmaps/KSCpc-EUC-V.bcmap",
+      "sha256": "031707887d6fc2378a36cdb6775334fd7a236c3f95048d8436abf43fe26fc49d",
+      "bytes": 166
+    },
+    {
+      "path": "loom/reading-a-pdf/cmaps/Katakana.bcmap",
+      "sha256": "3b6ca6642fbf8822da00d5e58a8aa275216d5c32dbf2bd73e934197fc9fc5c53",
+      "bytes": 100
+    },
+    {
+      "path": "loom/reading-a-pdf/cmaps/LICENSE",
+      "sha256": "aa92ab5a472974865a96fd4a4e9c13bb41bf6fe1b309cb6b8da48bc9e19839a2",
+      "bytes": 2080
+    },
+    {
+      "path": "loom/reading-a-pdf/cmaps/NWP-H.bcmap",
+      "sha256": "286c6c9e335da330928a01edc3c97a3a623f1f7f3c42762b0a7dc2f651b1a78f",
+      "bytes": 2765
+    },
+    {
+      "path": "loom/reading-a-pdf/cmaps/NWP-V.bcmap",
+      "sha256": "3a75fb7b59adfb172710758c425d8ac6c93fd5360a64dd4afd5dd04e60ab4b4d",
+      "bytes": 252
+    },
+    {
+      "path": "loom/reading-a-pdf/cmaps/RKSJ-H.bcmap",
+      "sha256": "a70de61a22a898f693f02cc011c3e3cff2e10aaa7cddb4661e456a21ae859f78",
+      "bytes": 534
+    },
+    {
+      "path": "loom/reading-a-pdf/cmaps/RKSJ-V.bcmap",
+      "sha256": "68c1a64506471a524ea5cfc3b3a9f8f70031989a6bd95427b1351f33ccf50b06",
+      "bytes": 170
+    },
+    {
+      "path": "loom/reading-a-pdf/cmaps/Roman.bcmap",
+      "sha256": "1c6b3ef9d9e5cb1aa329142ce9414b90f9b6d7f9182a2a9e927378dab8f0d43f",
+      "bytes": 96
+    },
+    {
+      "path": "loom/reading-a-pdf/cmaps/UniCNS-UCS2-H.bcmap",
+      "sha256": "779428116752f34e2490a1941d24e4634c71e3c22d053b811d2090ae2fb3c704",
+      "bytes": 48280
+    },
+    {
+      "path": "loom/reading-a-pdf/cmaps/UniCNS-UCS2-V.bcmap",
+      "sha256": "1e5cc184b850ea44abc2df8ae5674279df668e8edf5e2a1a2ea2bd77adbd280f",
+      "bytes": 156
+    },
+    {
+      "path": "loom/reading-a-pdf/cmaps/UniCNS-UTF16-H.bcmap",
+      "sha256": "32ff139b3c7b91d6ad25f994701f3ce7b242906022c418fd73e6493fc228bfe5",
+      "bytes": 50419
+    },
+    {
+      "path": "loom/reading-a-pdf/cmaps/UniCNS-UTF16-V.bcmap",
+      "sha256": "278eb1e68d1a236c60ef59472cf0176ee0d45f364285e76ca12419a08d46fb9a",
+      "bytes": 156
+    },
+    {
+      "path": "loom/reading-a-pdf/cmaps/UniCNS-UTF32-H.bcmap",
+      "sha256": "bf26eb67fe19ee5ba915799e80ca72408400aa8342fdf6a244a4f44de8f97336",
+      "bytes": 52679
+    },
+    {
+      "path": "loom/reading-a-pdf/cmaps/UniCNS-UTF32-V.bcmap",
+      "sha256": "f7da3caf83ceb1cb37936fa10700d9ba6e9c3f72c5bc9724e3ac79bff0c0179e",
+      "bytes": 160
+    },
+    {
+      "path": "loom/reading-a-pdf/cmaps/UniCNS-UTF8-H.bcmap",
+      "sha256": "2f2a742bcd1a84a148a4a518b9eed51a8f9c6ca5ed3bc5e2e41fff97de5dc2d8",
+      "bytes": 53629
+    },
+    {
+      "path": "loom/reading-a-pdf/cmaps/UniCNS-UTF8-V.bcmap",
+      "sha256": "b7c3f10780a8c62dd1c8ff6c30dc1e4e23b6cdc87c3a96fcd514cc98ffd3af9d",
+      "bytes": 157
+    },
+    {
+      "path": "loom/reading-a-pdf/cmaps/UniGB-UCS2-H.bcmap",
+      "sha256": "9201569b402e81ad8860650bd86350c4fa28e5dd5971f05fcacaf40f51de18ed",
+      "bytes": 43366
+    },
+    {
+      "path": "loom/reading-a-pdf/cmaps/UniGB-UCS2-V.bcmap",
+      "sha256": "f10282335e4d64203bc2a653a3a47d745ec76c8ae04549f4d50180c1899be216",
+      "bytes": 193
+    },
+    {
+      "path": "loom/reading-a-pdf/cmaps/UniGB-UTF16-H.bcmap",
+      "sha256": "386fd39581245c034da016a92d23f3df1117d169f996100050b264fc09a84e35",
+      "bytes": 44086
+    },
+    {
+      "path": "loom/reading-a-pdf/cmaps/UniGB-UTF16-V.bcmap",
+      "sha256": "0473cfbba612b92dd9918f0ff8aee9112897c48e0ffdc0eb82da3144ed8ea84a",
+      "bytes": 178
+    },
+    {
+      "path": "loom/reading-a-pdf/cmaps/UniGB-UTF32-H.bcmap",
+      "sha256": "f48a145dc4e3ed1dca1dde7111716a72306a2a4191ab05c6bae3a5c3a961cd2f",
+      "bytes": 45738
+    },
+    {
+      "path": "loom/reading-a-pdf/cmaps/UniGB-UTF32-V.bcmap",
+      "sha256": "106acc49b7118bdef944e32107b4f348238f3929a0a15d3b7aab7b9101535993",
+      "bytes": 182
+    },
+    {
+      "path": "loom/reading-a-pdf/cmaps/UniGB-UTF8-H.bcmap",
+      "sha256": "f217b439c80ee5fa1bc2cf6d1defcc319f8d84483d166a00ee199e05a68588df",
+      "bytes": 46837
+    },
+    {
+      "path": "loom/reading-a-pdf/cmaps/UniGB-UTF8-V.bcmap",
+      "sha256": "a64df947632878eacc532fa193c735c92a383b7d66e6f8374ac193af7c64fc63",
+      "bytes": 181
+    },
+    {
+      "path": "loom/reading-a-pdf/cmaps/UniJIS-UCS2-H.bcmap",
+      "sha256": "ad2352f40870880fbf7f8ee5abadff743fbd025fbf9830b8ada472d1c5e4da0b",
+      "bytes": 25439
+    },
+    {
+      "path": "loom/reading-a-pdf/cmaps/UniJIS-UCS2-HW-H.bcmap",
+      "sha256": "16e87edca954177c0881c874859d6783220925d821b5cdfb8755b61ebd93f9ce",
+      "bytes": 119
+    },
+    {
+      "path": "loom/reading-a-pdf/cmaps/UniJIS-UCS2-HW-V.bcmap",
+      "sha256": "1973457e2c0192819947e56068625b34fb9a72ecc8a476ce6d7eaae5f73e2e5c",
+      "bytes": 680
+    },
+    {
+      "path": "loom/reading-a-pdf/cmaps/UniJIS-UCS2-V.bcmap",
+      "sha256": "42a133d8e2ce9dd6d2288018e01592d2bf2435b326d39b94ea0b6e6a44ac33d3",
+      "bytes": 664
+    },
+    {
+      "path": "loom/reading-a-pdf/cmaps/UniJIS-UTF16-H.bcmap",
+      "sha256": "f6a89c5688978548c83fcee990e205bc63c74274d5c69b49032a3bd4c49a05ee",
+      "bytes": 39443
+    },
+    {
+      "path": "loom/reading-a-pdf/cmaps/UniJIS-UTF16-V.bcmap",
+      "sha256": "c67126fc7c73850855186bb0d6482ac0a365057e0b58778c4ab9f234683fef53",
+      "bytes": 643
+    },
+    {
+      "path": "loom/reading-a-pdf/cmaps/UniJIS-UTF32-H.bcmap",
+      "sha256": "96195950ce0fe24443d8eb426fa6b88534ec421d7bef9046f0b2362809cfba73",
+      "bytes": 40539
+    },
+    {
+      "path": "loom/reading-a-pdf/cmaps/UniJIS-UTF32-V.bcmap",
+      "sha256": "ed4dafda402bdd19c4d5d8bf2ab41473c0f86f384552b4c7b963d6627daedeb1",
+      "bytes": 677
+    },
+    {
+      "path": "loom/reading-a-pdf/cmaps/UniJIS-UTF8-H.bcmap",
+      "sha256": "798fb0bf06ab0788d1f6a91c2db7de581612eef03c628f10e8f7ecd8f70ab448",
+      "bytes": 41695
+    },
+    {
+      "path": "loom/reading-a-pdf/cmaps/UniJIS-UTF8-V.bcmap",
+      "sha256": "1021611424f913b2df0bfdbe94bd327c04e224ec89d8e821c6501ea3d21f4265",
+      "bytes": 678
+    },
+    {
+      "path": "loom/reading-a-pdf/cmaps/UniJIS2004-UTF16-H.bcmap",
+      "sha256": "710a32d7cb43fd6bd9dbf30da5971f8c941590f74441e208d852c2be0e74cc97",
+      "bytes": 39534
+    },
+    {
+      "path": "loom/reading-a-pdf/cmaps/UniJIS2004-UTF16-V.bcmap",
+      "sha256": "3b149aff5c5707b57fb3215d1775852c8b1f413ec0f679ea628f25cf87fe098d",
+      "bytes": 647
+    },
+    {
+      "path": "loom/reading-a-pdf/cmaps/UniJIS2004-UTF32-H.bcmap",
+      "sha256": "8d2658e18741af7937d586a57c89729a6fec0d86121197c1f8518aa58b29cdfb",
+      "bytes": 40630
+    },
+    {
+      "path": "loom/reading-a-pdf/cmaps/UniJIS2004-UTF32-V.bcmap",
+      "sha256": "6dd475782f2897648a683c48b2fa015a15b8f06856760bddc8a17a63f418bacb",
+      "bytes": 681
+    },
+    {
+      "path": "loom/reading-a-pdf/cmaps/UniJIS2004-UTF8-H.bcmap",
+      "sha256": "691c614ce432b3e62486efb54e5c84c6da5afe9b51b21253bde4758feb484183",
+      "bytes": 41779
+    },
+    {
+      "path": "loom/reading-a-pdf/cmaps/UniJIS2004-UTF8-V.bcmap",
+      "sha256": "40a8c7ea2d46711c5f78fc9a878a7db68b1543ba5cd60ecf14f519a2deb829b7",
+      "bytes": 682
+    },
+    {
+      "path": "loom/reading-a-pdf/cmaps/UniJISPro-UCS2-HW-V.bcmap",
+      "sha256": "6826f94d789d7bf1960668c1c5819c34c9585c1b23152fbc19ee81c7df08524b",
+      "bytes": 705
+    },
+    {
+      "path": "loom/reading-a-pdf/cmaps/UniJISPro-UCS2-V.bcmap",
+      "sha256": "493de9fd1a08f7946065d8ab58f0c3c9fe489f5a0f109f2d05a3169b4bd5789f",
+      "bytes": 689
+    },
+    {
+      "path": "loom/reading-a-pdf/cmaps/UniJISPro-UTF8-V.bcmap",
+      "sha256": "6181d382cf736c5e09492e8be9f26f31fa25b7462253f23ab16646af432cad81",
+      "bytes": 726
+    },
+    {
+      "path": "loom/reading-a-pdf/cmaps/UniJISX0213-UTF32-H.bcmap",
+      "sha256": "692044e1fb33445668632bc9fe7386805c624864be1ddeb29d65bb0c99fc630c",
+      "bytes": 40517
+    },
+    {
+      "path": "loom/reading-a-pdf/cmaps/UniJISX0213-UTF32-V.bcmap",
+      "sha256": "dd54e16ca7bffb3a886242549b2bf7d78a277087f7c60d2636f118c21a5b0646",
+      "bytes": 684
+    },
+    {
+      "path": "loom/reading-a-pdf/cmaps/UniJISX02132004-UTF32-H.bcmap",
+      "sha256": "f80ea5a989be30ccda5a8804baef6d3b4b044d2b339bf8b31c671b2466171cf6",
+      "bytes": 40608
+    },
+    {
+      "path": "loom/reading-a-pdf/cmaps/UniJISX02132004-UTF32-V.bcmap",
+      "sha256": "94c22bd99e771c5fbe0dd8dc39850570d4db0075074aca13e272813edd7cc57f",
+      "bytes": 688
+    },
+    {
+      "path": "loom/reading-a-pdf/cmaps/UniKS-UCS2-H.bcmap",
+      "sha256": "a1081396ab4adb6f4a5b6c15f896963c244c1c9bcb65ce5616d06096a1b9811c",
+      "bytes": 25783
+    },
+    {
+      "path": "loom/reading-a-pdf/cmaps/UniKS-UCS2-V.bcmap",
+      "sha256": "6cab547431958fbdc1d401d06ebd4dd61a73f5509a10f974df32bcbca11a2e43",
+      "bytes": 178
+    },
+    {
+      "path": "loom/reading-a-pdf/cmaps/UniKS-UTF16-H.bcmap",
+      "sha256": "42d35b396286499dfae1737a07adb3a64500df37b426580bfb1d3ea872938519",
+      "bytes": 26327
+    },
+    {
+      "path": "loom/reading-a-pdf/cmaps/UniKS-UTF16-V.bcmap",
+      "sha256": "5bdb7390c80dcc136cb47d41dc7460082560969c17322ee739fe3020fb642410",
+      "bytes": 164
+    },
+    {
+      "path": "loom/reading-a-pdf/cmaps/UniKS-UTF32-H.bcmap",
+      "sha256": "3a01ec51ed1b828101351e337ffb8250abe11880032e5210f881170fed2588de",
+      "bytes": 26451
+    },
+    {
+      "path": "loom/reading-a-pdf/cmaps/UniKS-UTF32-V.bcmap",
+      "sha256": "dfda895eceaed081af030dbbb962b49629eea817fc3c02bae15db93d0c68acd7",
+      "bytes": 168
+    },
+    {
+      "path": "loom/reading-a-pdf/cmaps/UniKS-UTF8-H.bcmap",
+      "sha256": "3fac9c65145f72d7d42157a3b9c5ed6904632184e6a0888f2b828699afd2002f",
+      "bytes": 27790
+    },
+    {
+      "path": "loom/reading-a-pdf/cmaps/UniKS-UTF8-V.bcmap",
+      "sha256": "9ecc6cf30dd354b9778ddba163b6cc7302b087ce9f39d1ba73472d2b75ed13ca",
+      "bytes": 169
+    },
+    {
+      "path": "loom/reading-a-pdf/cmaps/V.bcmap",
+      "sha256": "b9ad1c0c09ff14bca52f9a28a9767eb857ad0e8946e64ba14c7387a7eb69866a",
+      "bytes": 166
+    },
+    {
+      "path": "loom/reading-a-pdf/cmaps/WP-Symbol.bcmap",
+      "sha256": "543923bead225732aba30976690ee89095a19628277b5863efecc2c728d5d7bf",
+      "bytes": 179
+    },
+    {
+      "path": "loom/reading-a-pdf/pdf.min.mjs",
+      "sha256": "27fc2a057a00f92a4334ad06e17dbd7259912954e9fb7f76400bcca5fd190a9c",
+      "bytes": 352645
+    },
+    {
+      "path": "loom/reading-a-pdf/pdf.ts",
+      "sha256": "8b82a59ede2051c8ac9cfeead93c88d609c398f9e3008e7c9fb6d372141feb5e",
+      "bytes": 9162
+    },
+    {
+      "path": "loom/reading-a-pdf/pdf.worker.min.mjs",
+      "sha256": "1baa1844c89c80a5b2797c916e75ab29254be46d8e9cb53cb6364d7aad84be36",
+      "bytes": 1375838
+    },
+    {
+      "path": "loom/reading-a-pdf/standard_fonts/FoxitDingbats.pfb",
+      "sha256": "845c752392b6c914fb989c75a08b7792b88f542d2499042ef2889f8c814a16ed",
+      "bytes": 29513
+    },
+    {
+      "path": "loom/reading-a-pdf/standard_fonts/FoxitFixed.pfb",
+      "sha256": "b6c8fe53f134b8b6d4578cd2d544df4cee9624c4efa8d51a560fb40ea296101b",
+      "bytes": 17597
+    },
+    {
+      "path": "loom/reading-a-pdf/standard_fonts/FoxitFixedBold.pfb",
+      "sha256": "f1b7159702973f54fc86254ea38bcf3712b2a736eb3a0995751e9f4bb45ad603",
+      "bytes": 18055
+    },
+    {
+      "path": "loom/reading-a-pdf/standard_fonts/FoxitFixedBoldItalic.pfb",
+      "sha256": "8a000945843bd31add06aee63bf9fd41b7578b4f3242a4b7cd46349ad9d24d4d",
+      "bytes": 19151
+    },
+    {
+      "path": "loom/reading-a-pdf/standard_fonts/FoxitFixedItalic.pfb",
+      "sha256": "5007faf8320fa1fcc08b8894b356ad976f60b992ba29ee5272578bbdebaf3876",
+      "bytes": 18746
+    },
+    {
+      "path": "loom/reading-a-pdf/standard_fonts/FoxitSerif.pfb",
+      "sha256": "4f57d2b9d884af8f907bf22df6019b52d86cbf6214fdbd02b1ae05472a543f35",
+      "bytes": 19469
+    },
+    {
+      "path": "loom/reading-a-pdf/standard_fonts/FoxitSerifBold.pfb",
+      "sha256": "0bdf4b04e964139818d51eda03d566ba999fc3ba2421b1c6c51f9dc969022e80",
+      "bytes": 19395
+    },
+    {
+      "path": "loom/reading-a-pdf/standard_fonts/FoxitSerifBoldItalic.pfb",
+      "sha256": "a406cac82583bf98175cb62c87ed5e95c45fbb34eece63a10b0a13e793cb2e10",
+      "bytes": 20733
+    },
+    {
+      "path": "loom/reading-a-pdf/standard_fonts/FoxitSerifItalic.pfb",
+      "sha256": "610ae0687198045c4db5d1a6650fd5e92536631706382eb8b72e38df578d0ae9",
+      "bytes": 21227
+    },
+    {
+      "path": "loom/reading-a-pdf/standard_fonts/FoxitSymbol.pfb",
+      "sha256": "47967d055530e7357088a08403115425643ec2cdfd6201ba8af0fbd7116c1539",
+      "bytes": 16729
+    },
+    {
+      "path": "loom/reading-a-pdf/standard_fonts/LICENSE_FOXIT",
+      "sha256": "b578cdd2345840ada550bd12519533812320d5f1d21cf4c1c7e1b1b0a31c98b7",
+      "bytes": 1553
+    },
+    {
+      "path": "loom/reading-a-pdf/standard_fonts/LICENSE_LIBERATION",
+      "sha256": "93fed46019c38bbe566b479d22148e2e8a1e85ada614accb0211c37b2c61c19b",
+      "bytes": 4414
+    },
+    {
+      "path": "loom/reading-a-pdf/standard_fonts/LiberationSans-Bold.ttf",
+      "sha256": "361c61b82d575c5c35fd9157fda8b0194bcfcd0d88ea8521a4fb5dd53d33dddc",
+      "bytes": 137052
+    },
+    {
+      "path": "loom/reading-a-pdf/standard_fonts/LiberationSans-BoldItalic.ttf",
+      "sha256": "a224075ac17495ad0a3af3bc0a419ac0704a8b3fd1095456201fb9b095fc281d",
+      "bytes": 135124
+    },
+    {
+      "path": "loom/reading-a-pdf/standard_fonts/LiberationSans-Italic.ttf",
+      "sha256": "832b4406dbef23628800d3aaad21048534ac84d7e3ad955be83b8172ed8ef512",
+      "bytes": 162036
+    },
+    {
+      "path": "loom/reading-a-pdf/standard_fonts/LiberationSans-Regular.ttf",
+      "sha256": "f8ace1f892b2bd9dc1792ba7f097fa7588f84fed48321480e04de5390828221f",
+      "bytes": 139512
+    },
+    {
+      "path": "loom/reading-code/README.md",
+      "sha256": "83fb5b18290672e21b4e90bc44b630de2e1794068d6d65722c16c03e5b74230b",
+      "bytes": 3903
+    },
+    {
+      "path": "loom/repeated-work/README.md",
+      "sha256": "847ef43fcd3d1f4d322628d318f2fdc6da8ff7606ddcf4245ba50a9de2473ba9",
+      "bytes": 11238
+    },
+    {
+      "path": "loom/software-engineering/README.md",
+      "sha256": "de3bb93d021c7098119773aff08ca8d0785d7a63e04b185f54ceaf515184802e",
+      "bytes": 18695
+    },
+    {
+      "path": "loom/task-board/README.md",
+      "sha256": "dd7cc97f752144af98de1ee23b76256dde89cf9b47b7bce485a4a029d2c9ca31",
+      "bytes": 29145
+    },
+    {
+      "path": "loom/task-board/assets/app.js",
+      "sha256": "b4efc7ba28b68d50fc6188720ab51f4d4207d0667972fd108075ade2f802029f",
+      "bytes": 15486
+    },
+    {
+      "path": "loom/task-board/assets/board.css",
+      "sha256": "3e55ecaf4b759ce9d4519e089ce2cb4d8daeb4fdb8c9db58bb0f7d2a77e6d6a9",
+      "bytes": 4466
+    },
+    {
+      "path": "loom/task-board/assets/index.html",
+      "sha256": "cd266bd2647a6c3fbaa68ddf3798557caf3fd9644f188a758f8aa98531244461",
+      "bytes": 6689
+    },
+    {
+      "path": "loom/task-board/board_mcp.ts",
+      "sha256": "1ca99ddb3b0aa361fd56bede338f373ed190064a4492c26367ac86c19b93bfc2",
+      "bytes": 4652
+    },
+    {
+      "path": "loom/task-board/build.ts",
+      "sha256": "6587fa051a7294bf79f25bd230348399f8d22b75bc92f75934ea21fd3f85c84c",
+      "bytes": 5536
+    },
+    {
+      "path": "loom/task-board/deno.json",
+      "sha256": "43708980a5fb0bb40a7778c48a0e59e1d0e988d8c5864d75ca8c1ceec160a01d",
+      "bytes": 583
+    },
+    {
+      "path": "loom/task-board/rules.ts",
+      "sha256": "5a9a9d4bf757ae4f860dbcc581f632542652de98f9d0b30ca13e03114abdaa53",
+      "bytes": 36448
+    },
+    {
+      "path": "loom/task-board/src/app.js",
+      "sha256": "320598ed9e3b5618544aaff8937a73dd478ef7bd6d459bdca934086f8f6cb7b8",
+      "bytes": 87392
+    },
+    {
+      "path": "loom/task-board/src/board.css",
+      "sha256": "e8a99bf6679b84b99690a97ec6674c84652d0c9762d9d2478b6ba22bdc53affa",
+      "bytes": 11781
+    },
+    {
+      "path": "loom/task-board/src/index.html",
+      "sha256": "cd266bd2647a6c3fbaa68ddf3798557caf3fd9644f188a758f8aa98531244461",
+      "bytes": 6689
+    },
+    {
+      "path": "loom/task-board/tasks.ts",
+      "sha256": "c2b5149f520a85400fda149839f174e6440e6f9851222675e1f33fbab828b361",
+      "bytes": 85232
+    },
+    {
+      "path": "loom/terse-turns/README.md",
+      "sha256": "842031d36e251b3d21e322fd5b46152671de1eaaa70b739f40ea6e1429616b76",
+      "bytes": 2734
+    },
+    {
+      "path": "loom/test-it-in-a-browser-you-can-see/README.md",
+      "sha256": "7a6adee9e84c502fd3ede67c0b7c9d3888caaced11c513fd57edd33ded2e5634",
+      "bytes": 2870
+    },
+    {
+      "path": "loom/web-research/README.md",
+      "sha256": "a7a4188e2792a1fdbd9c8c3ebe1d08ed224fa65c2e723bc34479a807b60a476d",
+      "bytes": 4648
+    },
+    {
+      "path": "loom/web-search/README.md",
+      "sha256": "7f03dfe8b3ee913742a00df19827997966891914d82925f775e88c0f6ee94c42",
+      "bytes": 1664
+    },
+    {
+      "path": "loom/web-search/search.ts",
+      "sha256": "b50b0605ea7d5f300b47acbf673baa4f37c8d5b41af61d58956dc2ab353dc09d",
+      "bytes": 2442
+    },
+    {
+      "path": "loom/writing-a-tool-module/README.md",
+      "sha256": "a9ac71b5d8618044588a9819090ea8331b371b9b16b06d710cef352d85803b35",
+      "bytes": 12187
+    },
+    {
+      "path": "loom/writing-a-tool-module/example.ts",
+      "sha256": "d1cd57a07434a33235ad85d59de59088ccd1f792bc14843d67b34d6b107aebf2",
+      "bytes": 1474
+    },
+    {
+      "path": "loom/writing-payloads-in-repl-code/README.md",
+      "sha256": "dcb172ed0b7ceddf531fb8aa1c9bd4c7eb63deda7777031772d60c989a2674f5",
+      "bytes": 24800
+    },
+    {
+      "path": "loom/writing-payloads-in-repl-code/payload.ts",
+      "sha256": "42024edf4b78eabcc380ce9748c4bfcc56fae9277b73a8f3e8717624c0329c4d",
+      "bytes": 2567
+    }
+  ]
+}

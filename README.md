@@ -1,3 +1,9 @@
+> **THIS REPOSITORY IS A MIRROR: IT IS GENERATED, AND AN EDIT HERE IS OVERWRITTEN.**
+> The system library lives in [`xiao-hu/loom`](https://github.com/xiao-hu/loom), in
+> [`loom/library`](https://github.com/xiao-hu/loom/tree/main/loom/library). Edit an entry THERE, commit it, and the push of that commit
+> publishes this tree as ONE commit naming the loom commit it mirrors. `PROVENANCE` at this root
+> records that commit and the sha256 of every file under `loom/`.
+
 # loom entries
 
 What we learned the hard way, one folder per entry.
