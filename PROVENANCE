@@ -1,9 +1,9 @@
 {
   "what": "the system library, mirrored from loom/library in xiao-hu/loom - GENERATED, do not edit",
-  "from_loom": "77b32a9f49ca2ec20a16a1d4448f4961c3f7800a",
-  "as_of": "2026-12-11",
+  "from_loom": "897979d23b311d65ae5d944655bfe89ceff54ff9",
+  "as_of": "2026-12-13",
   "edit_where": "https://github.com/xiao-hu/loom/tree/main/loom/library",
-  "digest": "dde65781861a3154d24732429099544747260c50210699765112d57d4ff8d4df",
+  "digest": "60c4e315f1cc971839e661538f112567bc4312161e7c6e9f41ccfc6b78b8e2f5",
   "files": [
     {
       "path": "loom/AGENT.md",
@@ -207,8 +207,8 @@
     },
     {
       "path": "loom/file-viewer/assets/index.html",
-      "sha256": "b7fdab41afaa8a1525e0e64d6f05bf186d7fe8ca497225725eb69025c04be935",
-      "bytes": 6952
+      "sha256": "ed9e8378cc93ac1450f9dd5a7081e431ed46fd984a1d8ef9ab8d37ac385bb68b",
+      "bytes": 6959
     },
     {
       "path": "loom/file-viewer/assets/viewer.css",
@@ -252,8 +252,8 @@
     },
     {
       "path": "loom/file-viewer/src/index.html",
-      "sha256": "b7fdab41afaa8a1525e0e64d6f05bf186d7fe8ca497225725eb69025c04be935",
-      "bytes": 6952
+      "sha256": "ed9e8378cc93ac1450f9dd5a7081e431ed46fd984a1d8ef9ab8d37ac385bb68b",
+      "bytes": 6959
     },
     {
       "path": "loom/file-viewer/src/viewer.css",
@@ -1337,8 +1337,8 @@
     },
     {
       "path": "loom/task-board/assets/index.html",
-      "sha256": "cd266bd2647a6c3fbaa68ddf3798557caf3fd9644f188a758f8aa98531244461",
-      "bytes": 6689
+      "sha256": "4b2971845e243be731d45b2deb10a22746a7788bd27f74300d29c6a91380da1b",
+      "bytes": 6696
     },
     {
       "path": "loom/task-board/board_mcp.ts",
@@ -1372,8 +1372,8 @@
     },
     {
       "path": "loom/task-board/src/index.html",
-      "sha256": "cd266bd2647a6c3fbaa68ddf3798557caf3fd9644f188a758f8aa98531244461",
-      "bytes": 6689
+      "sha256": "4b2971845e243be731d45b2deb10a22746a7788bd27f74300d29c6a91380da1b",
+      "bytes": 6696
     },
     {
       "path": "loom/task-board/tasks.ts",
